@@ -31,6 +31,19 @@ conda update conda && conda update miniconda&& conda clean --packages --tarballs
 conda update python ipython ipython-notebook matplotlib networkx numpy scipy sphinx traits dateutil nose pydot
 ```
 
+## Install FSL
+[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSL) is a useful library for MRI, fMRI and other brain imaging techniques.
+
+1. Follow the [official instructions](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation/Linux).
+
+## Install FreeSurfer
+[FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) is a processing and analyzing tool created for human brain MRI.
+1. Follow the [official isntructions](https://surfer.nmr.mgh.harvard.edu/fswiki/DownloadAndInstall).
+2. At the step where you have to create the environment variable `SUBJECTS_DIR`, make sure to choose an accessible folder, it will be used by Forward too. (The path can be changed at any time)
+
+## Install Matlab
+Some Nipype workflows require an up and running version of Matlab. We will not go through the process of installing it. If you do not have it, see with your administration to get a license key.
+
 ## Install Nipype
 The main dependency of Forward is [Nipype](https://nipype.readthedocs.io/en/latest/). This package allows the easy creation of pipelines involving all the main neuroimaging tools such as Freesurfer and FSL. For now, some interfaces are only available under the [CRC fork](https://github.com/CyclotronResearchCentre/nipype).
 
@@ -50,4 +63,8 @@ pip install --upgrade pygraphviz graphviz
 4. Upgrade the dependencies.
 ```shell
 pip install --upgrade nibabel nipype rdflib nipy dipy pygraphviz graphviz
+```
+5. Test if Nipype is installed. In a Python shell type:
+```python
+import nipype
 ```
