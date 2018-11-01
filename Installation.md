@@ -73,6 +73,21 @@ end
 matlab -r "spm fmri"
 ```
 
+## Install ANTs
+
+
+
+## Install AFNI
+
+
+## Install Gmsh
+
+## Install GetDP
+
+## Install MNE
+
+## Install MeshFix
+
 ## Install Nipype
 The main dependency of Forward is [Nipype](https://nipype.readthedocs.io/en/latest/). This package allows the easy creation of pipelines involving all the main neuroimaging tools such as Freesurfer and FSL. For now, some interfaces are only available under the [CRC fork](https://github.com/CyclotronResearchCentre/nipype).
 
@@ -97,3 +112,5 @@ pip install --upgrade nibabel nipype rdflib nipy dipy pygraphviz graphviz
 ```python
 import nipype
 ```
+
+## Install Forward
