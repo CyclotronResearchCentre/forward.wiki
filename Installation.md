@@ -44,6 +44,35 @@ conda update python ipython ipython-notebook matplotlib networkx numpy scipy sph
 ## Install Matlab
 Some Nipype workflows require an up and running version of Matlab. We will not go through the process of installing it. If you do not have it, see with your administration to get a license key.
 
+## Install SPM12
+[SPM](https://www.fil.ion.ucl.ac.uk/spm/) is a toolbox used for analyzis of brain imaging data.
+
+1. Download the toolbox.
+```shell
+cd ~/Downloads
+wget "http://www.fil.ion.ucl.ac.uk/spm/download/restricted/eldorado/spm12.zip"
+```
+2. Unzip the archive inside the MAtlab toolbox directory.
+```shell
+sudo unzip ~/Downloads/spm12.zip -d /usr/local/MATLAB/{VERSION}/toolbox/
+```
+3. Add the following line to the `.bashrc` file.
+```shell
+export SPM_PATH=/usr/local/MATLAB/{VERSION}/toolbox/spm12/
+```
+4. Add the following lines to the `startup.m` file.
+```matlab
+%----------- SPM12 -----------
+spm_path = getenv('SPM_PATH');
+if spm_path,
+   addpath(spm_path);
+end
+```
+5. Test if SPM is correctly installed.
+```shell
+matlab -r "spm fmri"
+```
+
 ## Install Nipype
 The main dependency of Forward is [Nipype](https://nipype.readthedocs.io/en/latest/). This package allows the easy creation of pipelines involving all the main neuroimaging tools such as Freesurfer and FSL. For now, some interfaces are only available under the [CRC fork](https://github.com/CyclotronResearchCentre/nipype).
 
