@@ -111,6 +111,48 @@ pip install mne
 ```
 
 ## Install MeshFix
+[MeshFix](https://github.com/MarcoAttene/MeshFix-V2.1) is a useful tool for repairing and cleaning your mesh. Sadly, it does work out of the box on UNIX systems.
+
+1. Install cmake.
+```shell
+sudo apt install cmake
+```
+2. Download MeshFix from Github.
+```shell
+cd ~/Downloads
+wget -o meshfix.zip "https://github.com/MarcoAttene/MeshFix-V2.1/archive/master.zip"
+```
+3. Unzip it.
+```shell
+unzip meshfix.zip
+```
+4. Go under the uncompressed folder and remove useless windows files.
+```shell
+rm -r bin/* & rm -r bin64/* & rm -r vc12
+```
+5. Create a `CMakeLists.txt` file and paste the content of [jdumas's fork one](https://github.com/jdumas/MeshFix-V2.0/blob/master/CMakeLists.txt).
+```shell
+nano CMakeLists.txt
+```
+6. Create a folder called `build` and go in it.
+```shell
+mkdir build
+cd build
+```
+7. Build MeshFix using CMake.
+```shell
+cmake ..
+make
+```
+8. If everything went fine, you should fine a new compiled `MeshFix` file under `bin` and ´bin64´. Rename the one you need in `meshfix` and move it under ´/usr/local/meshfix´.
+```shell
+mkdir /usr/local/meshfix
+mv ../bin64/MeshFix /usr/local/meshfix/meshfix
+```
+9. Add the following line to the `.bashrc` file.
+```shell
+export PATH=/usr/local/meshfix:$PATH
+```
 
 ## Install Nipype
 The main dependency of Forward is [Nipype](https://nipype.readthedocs.io/en/latest/). This package allows the easy creation of pipelines involving all the main neuroimaging tools such as Freesurfer and FSL. For now, some interfaces are only available under the [CRC fork](https://github.com/CyclotronResearchCentre/nipype).
@@ -138,3 +180,18 @@ import nipype
 ```
 
 ## Install Forward
+Now that you have installed all the dependencies, you can proceed to the installation of Forward.
+
+1. Download it from the Github.
+```shell
+cd ~/Downloads
+wget -o forward.zip https://github.com/CyclotronResearchCentre/forward/archive/master.zip
+```
+2. Unzip it.
+```shell
+unzip forward.zip
+```
+3. Go inside of the uncompressed directory and install the package.
+```shell
+python setup.py install
+```
