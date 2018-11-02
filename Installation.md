@@ -14,7 +14,7 @@ sudo apt-get update && sudo apt-get upgrade
 ## Install Anaconda/Miniconda
 If you are using WSL or do not have a large amount of free space on your disk, we recommand to use [Miniconda](https://conda.io/miniconda.html). Otherwise, it is easier to use [Anaconda](https://www.anaconda.com/) as it comes packed up with many needed packages right out of the box.
 
-1. Follow the [official instrustions](https://conda.io/docs/user-guide/install/linux.html).
+1. Follow the [official instructions](https://conda.io/docs/user-guide/install/linux.html).
 2. Reboot.
 ```shell
 sudo reboot
@@ -38,7 +38,8 @@ conda update python ipython ipython-notebook matplotlib networkx numpy scipy sph
 
 ## Install FreeSurfer
 [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) is a processing and analyzing tool created for human brain MRI.
-1. Follow the [official isntructions](https://surfer.nmr.mgh.harvard.edu/fswiki/DownloadAndInstall).
+
+1. Follow the [official instructions](https://surfer.nmr.mgh.harvard.edu/fswiki/DownloadAndInstall).
 2. At the step where you have to create the environment variable `SUBJECTS_DIR`, make sure to choose an accessible folder, it will be used by Forward too. (The path can be changed at any time)
 
 ## Install Matlab
@@ -87,7 +88,7 @@ export ANTSPATH=/usr/local/ants/bin/
 ## Install AFNI
 [AFNI](https://afni.nimh.nih.gov/afni/) is a software developped for fMRI analysis.
 
-1. Follow the [official isntructions](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/background_install/main_toc.html) (This takes a long time to install R so let it run over night).
+1. Follow the [official instructions](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/background_install/main_toc.html) (This takes a long time to install R so let it run over night).
 2. If you want to reset bash as your default shell, type:
 ```shell
 chsh -s /bin/bash
@@ -111,7 +112,7 @@ pip install mne
 ```
 
 ## Install MeshFix
-[MeshFix](https://github.com/MarcoAttene/MeshFix-V2.1) is a useful tool for repairing and cleaning your mesh. Sadly, it does work out of the box on UNIX systems.
+[MeshFix](https://github.com/MarcoAttene/MeshFix-V2.1) is a useful tool for repairing and cleaning your mesh. Unfortunatly, it does work out of the box on UNIX systems.
 
 1. Install cmake.
 ```shell
@@ -144,7 +145,7 @@ cd build
 cmake ..
 make
 ```
-8. If everything went fine, you should fine a new compiled `MeshFix` file under `bin` and ´bin64´. Rename the one you need in `meshfix` and move it under ´/usr/local/meshfix´.
+8. If everything went fine, you should find a new compiled `MeshFix` file under `bin` and ´bin64´. Rename the one you need in `meshfix` and move it under ´/usr/local/meshfix´.
 ```shell
 mkdir /usr/local/meshfix
 mv ../bin64/MeshFix /usr/local/meshfix/meshfix
