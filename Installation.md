@@ -74,17 +74,41 @@ matlab -r "spm fmri"
 ```
 
 ## Install ANTs
+[ANTs](http://stnava.github.io/ANTs/) is a tool used for registration, segmentation  and other MRI analysis.
 
-
+1. Download the last release from [the Github](https://github.com/ANTsX/ANTs/releases).
+2. Uncompress it under `usr/local/ants`.
+3. Add the following lines to the `.bashrc` file.
+```shell
+export PATH=/usr/local/ants/bin:$PATH
+export ANTSPATH=/usr/local/ants/bin/
+```
 
 ## Install AFNI
+[AFNI](https://afni.nimh.nih.gov/afni/) is a software developped for fMRI analysis.
 
+1. Follow the [official isntructions](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/background_install/main_toc.html) (This takes a long time to install R so let it run over night).
+2. If you want to reset bash as your default shell, type:
+```shell
+chsh -s /bin/bash
+```
 
-## Install Gmsh
+## Install Gmsh and GetDP
+[Gmsh](http://gmsh.info/) is a finite element software and [GetDP](http://getdp.info/) is a finite element solver.
 
-## Install GetDP
+1. Install it from `apt`.
+```shell
+sudo apt install gmsh
+sudo apt install getdp
+```
 
 ## Install MNE
+[MNE](https://martinos.org/mne/stable/index.html) is a Python software for visualization and analysis of MEG, EEG and other neurophysiological data.
+
+1. Install it from PyPI.
+```shell
+pip install mne
+```
 
 ## Install MeshFix
 
