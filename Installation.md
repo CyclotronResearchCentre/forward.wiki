@@ -111,46 +111,55 @@ sudo apt install getdp
 pip install mne
 ```
 
-## Install MeshFix
-[MeshFix](https://github.com/MarcoAttene/MeshFix-V2.1) is a useful tool for repairing and cleaning your mesh. Unfortunatly, it does work out of the box on UNIX systems.
+## Install SuperLU
+[SuperLU](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/) is a general purpose library for the direct solution of large, sparse, nonsymmetric systems of linear equations. It is required by MeshFix.
 
 1. Install cmake.
 ```shell
 sudo apt install cmake
 ```
-2. Download MeshFix from Github.
+2. Download SuperLU from Github.
+```shell
+cd ~/Downloads
+wget -o superlu.zip "https://github.com/xiaoyeli/superlu/archive/master.zip"
+```
+3. Unzip it.
+```shell
+unzip superlu.zip
+```
+4. Go under the uncompressed folder and build the program.
+```shell
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+```
+
+## Install MeshFix
+[MeshFix](https://github.com/fangq/meshfix) is a useful tool for repairing and cleaning your mesh.
+
+1. Download MeshFix from Github.
 ```shell
 cd ~/Downloads
 wget -o meshfix.zip "https://github.com/MarcoAttene/MeshFix-V2.1/archive/master.zip"
 ```
-3. Unzip it.
+2. Unzip it.
 ```shell
 unzip meshfix.zip
 ```
-4. Go under the uncompressed folder and remove useless windows files.
-```shell
-rm -r bin/* & rm -r bin64/* & rm -r vc12
-```
-5. Create a `CMakeLists.txt` file and paste the content of [jdumas's fork one](https://github.com/jdumas/MeshFix-V2.0/blob/master/CMakeLists.txt).
-```shell
-nano CMakeLists.txt
-```
-6. Create a folder called `build` and go in it.
+3. Go under the uncompressed folder and build the program.
 ```shell
 mkdir build
 cd build
-```
-7. Build MeshFix using CMake.
-```shell
 cmake ..
 make
 ```
-8. If everything went fine, you should find a new compiled `MeshFix` file under `bin` and ´bin64´. Rename the one you need in `meshfix` and move it under ´/usr/local/meshfix´.
+4. Move the `meshfix` file under the install directory you want (i.e. `/usr/local/meshfix`)
 ```shell
-mkdir /usr/local/meshfix
-mv ../bin64/MeshFix /usr/local/meshfix/meshfix
+mv meshfix /usr/local/meshfix/
 ```
-9. Add the following line to the `.bashrc` file.
+5. Add the following line to the `.bashrc` file.
 ```shell
 export PATH=/usr/local/meshfix:$PATH
 ```
