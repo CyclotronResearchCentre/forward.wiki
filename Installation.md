@@ -97,11 +97,7 @@ chsh -s /bin/bash
 ## Install Gmsh and GetDP
 [Gmsh](http://gmsh.info/) is a finite element software and [GetDP](http://getdp.info/) is a finite element solver.
 
-1. Install it from `apt`.
-```shell
-sudo apt install gmsh
-sudo apt install getdp
-```
+1. Follow the [official instructions](https://gitlab.onelab.info/getdp/getdp/wikis/GetDP-compilation).
 
 ## Install MNE
 [MNE](https://martinos.org/mne/stable/index.html) is a Python software for visualization and analysis of MEG, EEG and other neurophysiological data.
