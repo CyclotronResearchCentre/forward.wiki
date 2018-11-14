@@ -138,7 +138,7 @@ sudo make install
 1. Download MeshFix from Github.
 ```shell
 cd ~/Downloads
-wget -o meshfix.zip "https://github.com/MarcoAttene/MeshFix-V2.1/archive/master.zip"
+wget -o meshfix.zip "https://github.com/fangq/meshfix/archive/master.zip"
 ```
 2. Unzip it.
 ```shell
